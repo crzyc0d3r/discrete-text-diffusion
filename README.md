@@ -1,4 +1,4 @@
-# discrete-text-diffusion
+# Discrete text diffusion in NumPy
 
 A CPU-only, from-scratch demo of how a **diffusion language model** generates
 text: start from a fully masked sequence and unmask tokens in parallel over a
@@ -56,14 +56,7 @@ readable and instant to "train."
 
 ## Diffusion loop
 
-```mermaid
-flowchart LR
-    C[Clean sentence] -->|forward mask| N[Masked sequence]
-    N --> P[Predict all masked slots]
-    P --> K[Commit most confident slots]
-    K -->|still masked?| P
-    K -->|done| O[Final sequence]
-```
+![Discrete text diffusion in NumPy workflow from Clean sentence to Final sequence](docs/architecture.svg)
 
 ## Run it
 
